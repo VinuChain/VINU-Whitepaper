@@ -3,7 +3,6 @@
 
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -11,31 +10,32 @@ from urllib.parse import unquote, urlparse
 
 
 ROOT = Path(__file__).resolve().parents[1]
-MARKDOWN_LINK_RE = re.compile(r"(?<!!)\[[^\]]+\]\(([^)]+)\)")
-IMAGE_LINK_RE = re.compile(r"!\[[^\]]*\]\(([^)]+)\)")
+# <target with spaces>, or a bare target with one level of parentheses, then an
+# optional quoted title. The last alternative catches targets it cannot read.
+TARGET = (
+    r"""\((?:\s*(?:<([^<>\n]+)>|((?:[^()\s<]|\([^()\s]*\))+))"""
+    r"""(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)|([^)]+)\))"""
+)
+# Link text may contain an image.
+MARKDOWN_LINK_RE = re.compile(
+    r"(?<!!)\[(?:[^\[\]]|!\[[^\]]*\]\([^)]*\))+\]" + TARGET
+)
+IMAGE_LINK_RE = re.compile(r"!\[[^\]]*\]" + TARGET)
 GITBOOK_EMBED_RE = re.compile(r'{%\s*embed\s+url="([^"]+)"\s*%}')
-HTML_SRC_RE = re.compile(r'<(?:img|source)\b[^>]*\bsrc="([^"]+)"')
+HTML_SRC_RE = re.compile(r"""<(?:img|source)\b[^>]*\bsrc=(?:"([^"]+)"|'([^']+)')""")
 
 
 def is_external(target: str) -> bool:
-    parsed = urlparse(target)
-    return bool(parsed.scheme) or target.startswith(("mailto:", "tel:", "#"))
-
-
-def strip_fragment_and_query(target: str) -> str:
-    parsed = urlparse(target)
-    return unquote(parsed.path)
+    return target.startswith("#") or bool(urlparse(target).scheme)
 
 
 def resolve_local_path(source: Path, target: str) -> Path:
-    path_text = strip_fragment_and_query(target)
+    path_text = unquote(urlparse(target).path)
     if not path_text:
         return source
 
     candidate = (source.parent / path_text).resolve()
-    try:
-        candidate.relative_to(ROOT)
-    except ValueError:
+    if not candidate.is_relative_to(ROOT):
         raise ValueError(f"{target} resolves outside the repository")
     return candidate
 
@@ -51,13 +51,20 @@ def iter_markdown_files() -> list[Path]:
 def check_links() -> list[str]:
     errors: list[str] = []
     markdown_files = iter_markdown_files()
+    summary = ROOT / "SUMMARY.md"
+    linked_docs = set()
 
     for source in markdown_files:
         text = source.read_text(encoding="utf-8")
         for pattern in (MARKDOWN_LINK_RE, IMAGE_LINK_RE, GITBOOK_EMBED_RE, HTML_SRC_RE):
             for match in pattern.finditer(text):
-                target = match.group(1).strip()
+                target = match.group(match.lastindex).strip()
                 if is_external(target):
+                    continue
+                if match.lastindex == 3:
+                    errors.append(
+                        f"{source.relative_to(ROOT)}: unreadable target {target}"
+                    )
                     continue
 
                 try:
@@ -66,39 +73,27 @@ def check_links() -> list[str]:
                     errors.append(f"{source.relative_to(ROOT)}: {exc}")
                     continue
 
+                if source == summary and pattern is MARKDOWN_LINK_RE:
+                    linked_docs.add(resolved)
                 if not resolved.exists():
                     errors.append(
                         f"{source.relative_to(ROOT)}: missing local target {target}"
                     )
 
-    summary = ROOT / "SUMMARY.md"
-    if summary.exists():
-        linked_docs = set()
-        for match in MARKDOWN_LINK_RE.finditer(summary.read_text(encoding="utf-8")):
-            target = match.group(1).strip()
-            if is_external(target):
-                continue
-
-            try:
-                linked_docs.add(resolve_local_path(summary, target))
-            except ValueError as exc:
-                errors.append(f"{summary.relative_to(ROOT)}: {exc}")
-
-        unlisted_docs = [
-            path.relative_to(ROOT).as_posix()
-            for path in markdown_files
-            if path.name != "SUMMARY.md" and path.resolve() not in linked_docs
-        ]
-        if unlisted_docs:
-            errors.append(
-                "SUMMARY.md does not list: " + ", ".join(sorted(unlisted_docs))
-            )
+    unlisted_docs = [
+        path.relative_to(ROOT).as_posix()
+        for path in markdown_files
+        if path.name != "SUMMARY.md" and path.resolve() not in linked_docs
+    ]
+    if unlisted_docs:
+        errors.append(
+            "SUMMARY.md does not list: " + ", ".join(sorted(unlisted_docs))
+        )
 
     return errors
 
 
 def main() -> int:
-    os.chdir(ROOT)
     errors = check_links()
     if errors:
         print("Docs link check failed:", file=sys.stderr)
