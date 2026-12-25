@@ -20,7 +20,7 @@ Refer to [CMC](https://coinmarketcap.com/currencies/vita-inu/) or [CG](https://w
 
 ## VINU Token Contracts
 
-* VinuChain Network (VC): [0x00c1e515ea9579856304198efb15f525a0bb50f6](https://mainnet.vinuscan.com/assets/0x00c1e515ea9579856304198efb15f525a0bb50f6)
+* VinuChain Network (VC): [0x00c1e515ea9579856304198efb15f525a0bb50f6](https://mainnet.vinuexplorer.org/token/0x00c1e515ea9579856304198efb15f525a0bb50f6)
 * BNB Smart Chain (BSC): [0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa](https://bscscan.com/address/0xfEbe8C1eD424DbF688551D4E2267e7A53698F0aa)
 * Ethereum Network (ETH): [0xafcdd4f666c84fed1d8bd825aa762e3714f652c9](https://etherscan.io/token/0xafcdd4f666c84fed1d8bd825aa762e3714f652c9)
 * Polygon Network (MATIC): [0xafcdd4f666c84fed1d8bd825aa762e3714f652c9](https://polygonscan.com/token/0xafcdd4f666c84fed1d8bd825aa762e3714f652c9)
