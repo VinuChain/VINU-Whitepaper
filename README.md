@@ -4,7 +4,7 @@ description: Vita Inu (VINU) and its ecosystem
 
 # Introduction
 
-Vita Inu (VINU) is a memecoin available only on BNB Smart Chain (BSC) and VinuChain (VC).
+Vita Inu (VINU) is a memecoin supported only on BNB Smart Chain (BSC) and VinuChain (VC).
 
 ## VINU contracts
 

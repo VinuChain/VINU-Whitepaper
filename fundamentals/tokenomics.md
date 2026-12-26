@@ -15,7 +15,7 @@ By 2024, the distribution plan had released all VINU allocated for circulation. 
 {% hint style="success" %}
 **No Mint**
 
-Only the owner of the BNB Smart Chain (BSC) contract could mint more VINU. With ownership renounced, no one can use that function.
+The BNB Smart Chain (BSC) contract restricts `mint(uint256)` to its owner. Since ownership has been renounced, no one can mint more VINU on BSC. The VinuChain (VC) contract has no public mint function.
 {% endhint %}
 
 {% hint style="success" %}
