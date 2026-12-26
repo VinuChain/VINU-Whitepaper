@@ -15,7 +15,7 @@
 
 ## Further
 
-* [VinuChain](further/vinuchain.md)
+* [VinuChain (VC)](further/vinuchain.md)
 * [Charity](further/charity.md)
 * [Merchandise](further/merchandise.md)
 * [Community](further/community.md)

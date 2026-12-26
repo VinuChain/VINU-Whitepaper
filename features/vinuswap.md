@@ -1,23 +1,21 @@
 # VinuSwap
 
 {% hint style="info" %}
-**Summary:** VinuSwap is an AMM DEX, with in-house swap, staking, and LP locking capabilities. &#x20;
+**Summary:** VinuSwap is an AMM DEX with LP locking.
 {% endhint %}
 
-VinuSwap is a decentralized exchange built on the VinuChain Network with several key features, bringing a range of utility to the VINU ecosystem. The combination of these features also allows the savviest of investors to maximize their yield.
+VinuSwap is a decentralized exchange built on VinuChain (VC).
 
-{% embed url="https://vinuswap.org/" %}
+{% embed url="https://vinuchain.vinuswap.org/" %}
 
 ### Swap
 
-VinuSwap will be an automated market maker (AMM) decentralized swap. It allows users to swap their tokens – even small amounts – without needing to engage with order books. Prospective traders can make their trades at the best rates with low fees, via a simple and intuitive front-end interface.&#x20;
+VinuSwap is an automated market maker (AMM). Users swap tokens against liquidity pools, without an order book.
 
-Users will also have the chance to provide liquidity to the trading pairs on VinuSwap. A significant portion of the trading fees incurred on the VinuSwap will be distributed back to the liquidity pools. Over time, and depending on the trading volume on VinuSwap, this increases the value of the liquidity pool (LP) tokens that providers hold.
+Users can also provide liquidity to a trading pair. A share of the trading fees goes to the liquidity providers. Fees build up separately for each position, and the provider collects them.
+
+Providers can lock a position. A locked position cannot be withdrawn until the lock expires, and a lock can only be extended.
 
 ### Stake
 
-VinuSwap will also offer an in-house staking platform, independent of other staking platforms. VINU holders will be able to stake their VINU tokens (and other tokens) to earn various token rewards. Liquidity providers will also be able to stake their LP tokens to further increase their yield.
-
-### LP Lock
-
-Liquidity providers are able to lock their LP in-house, removing the need to look elsewhere.
+VinuSwap has run its own staking pools, where users staked tokens to earn token rewards. The pools on the [Earn page](https://vinuchain.vinuswap.org/earn) ended in 2024.

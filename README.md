@@ -1,34 +1,21 @@
 ---
-description: Overview VINU
+description: Vita Inu (VINU) and its ecosystem
 ---
 
 # Introduction
 
-[![Docs](https://github.com/VinuChain/VINU-Whitepaper/actions/workflows/docs.yml/badge.svg)](https://github.com/VinuChain/VINU-Whitepaper/actions/workflows/docs.yml)
+Vita Inu (VINU) is a memecoin supported only on BNB Smart Chain (BSC) and VinuChain (VC).
 
-{% hint style="info" %}
-**Vita Inu (VINU)** is the OG Memecoin of BNB Chain.
+## VINU contracts
 
-**CA (BEP20):** 0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa
-{% endhint %}
+* **BNB Smart Chain (BSC)** [`0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa`](https://bscscan.com/token/0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa)
+* **VinuChain (VC)** [`0x00c1e515ea9579856304198efb15f525a0bb50f6`](https://mainnet.vinuexplorer.org/token/0x00c1e515ea9579856304198efb15f525a0bb50f6)
 
-{% hint style="success" %}
-**100% Circulating Supply**: As of 2024, all supply of VINU is now in circulation.&#x20;
+See [Tokenomics](fundamentals/tokenomics.md) for the initial allocation and supply schedule.
 
-The Distribution Plan has been completed.
-{% endhint %}
+## The VINU ecosystem
 
-#### Overview
-
-VINU operates on BNB Smart Chain, an EVM based blockchain.&#x20;
-
-#### The VINU Ecosystem
-
-The VINU Ecosystem encompasses a variety of decentralized applications (DApps) and services, including:
-
-1. **VinuSwap**: A zero-gas, lightning-speed decentralized exchange (DEX) that leverages the Uniswap protocol’s principles to facilitate peer-to-peer cryptocurrency exchanges.
-2. **VinuFinance**: A DeFi lending platform offering zero-gas loans with innovative features like Zero-Liquidation Loans (ZLLs).
-3. **VinuNFT**: A decentralized NFT marketplace where users can buy, sell, and mint their own NFTs.
-4. **VinuBurn**: A dashboard for burning and tracking the supply of VINU tokens.
-
-####
+1. [**VinuChain (VC)**](further/vinuchain.md) is an EVM-compatible Layer 1 blockchain that refunds gas fees to eligible stakers.
+2. [**VinuSwap**](features/vinuswap.md) is a decentralized exchange on VinuChain (VC) based on Uniswap v3.
+3. [**VinuFinance**](https://vinuchain.vinuswap.org/lend) offers Zero-Liquidation Loans (ZLLs) inside VinuSwap.
+4. [**VinuNFT**](https://www.vinunft.org/) is a marketplace where users can buy, sell, and mint NFTs.

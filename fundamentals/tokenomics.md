@@ -1,41 +1,52 @@
 ---
-description: Breakdown of funds allocations
+description: VINU allocation, supply schedule and contract ownership
 ---
 
 # Tokenomics
 
+Vita Inu launched on 15 November 2021 with an initial supply of **1 quadrillion VINU** (1,000,000,000,000,000). The distribution plan allocated 10% of that supply, or 100 trillion VINU, to scheduled burns.
+
 {% hint style="success" %}
-**100% Circulating Supply**: As of 2024, all supply of VINU is now in circulation.&#x20;
+**100% Circulating Supply**
 
-The Distribution Plan has been completed.
-{% endhint %}
-
-{% hint style="info" %}
-VINU (BEP20): [0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa](https://bscscan.com/token/0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa)
+By 2024, the distribution plan had released all VINU allocated for circulation. No scheduled unlocks remain.
 {% endhint %}
 
 {% hint style="success" %}
-**No Mint**: VINU cannot be minted. Supply can only decrease.
+**No Mint**
+
+The BNB Smart Chain (BSC) contract restricts `mint(uint256)` to its owner. Since ownership has been renounced, no one can mint more VINU on BSC. The VinuChain (VC) contract has no public mint function.
 {% endhint %}
 
 {% hint style="success" %}
-**Renounced Contract**: The token contract ownership is renounced.
+**Renounced Contract**
+
+The BSC contract reports the zero address (`0x0000000000000000000000000000000000000000`) as its owner. The VinuChain (VC) contract has no `owner()` function.
 {% endhint %}
 
-<figure><img src="../.gitbook/assets/image.png" alt=""><figcaption></figcaption></figure>
+## VINU contracts
 
-<figure><img src="../.gitbook/assets/image (1).png" alt=""><figcaption></figcaption></figure>
+* **BNB Smart Chain (BSC)** [`0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa`](https://bscscan.com/token/0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa)
+* **VinuChain (VC)** [`0x00c1e515ea9579856304198efb15f525a0bb50f6`](https://mainnet.vinuexplorer.org/token/0x00c1e515ea9579856304198efb15f525a0bb50f6)
 
-The total supply of VINU at inception is 1 quadrillion (1,000,000,000,000,000). No more than this amount will ever exist. This means that there will be no inflation of VINU.
+## Initial allocation
 
-#### The initial distribution of Vita Inu (VINU) tokens was as follows:
+<figure><img src="../.gitbook/assets/image.png" alt="Donut chart of the initial VINU allocation. The percentages are listed below."><figcaption></figcaption></figure>
 
-* 10.00% is allocated to Presale
-* 25.00% is allocated to Team
-* 25.00% is allocated to DAO Reserves
-* 10.00% is allocated to Scheduled Burns
-* 11.00% is allocated to Development
-* 10.50% is allocated to Marketing
-* 5.00% is allocated to Staking Rewards
-* 2.50% is allocated to Airdrops
-* 1.00% is allocated to Voter Rewards
+| Allocation | Share of initial supply |
+| --- | ---: |
+| Presale | 10% |
+| Team | 25% |
+| DAO reserves | 25% |
+| Scheduled burns | 10% |
+| Development | 11% |
+| Marketing | 10.5% |
+| Staking rewards | 5% |
+| Airdrops | 2.5% |
+| Voter rewards | 1% |
+
+## Supply schedule
+
+The original release schedule ran from about 250 trillion VINU at launch to 900 trillion VINU by December 2023. Burns can reduce the circulating supply.
+
+<figure><img src="../.gitbook/assets/image (1).png" alt="Stacked area chart of the VINU supply schedule. About 250 trillion VINU were released at launch on 15 November 2021, rising to about 435 trillion by November 2022, 700 trillion in December 2022, when the DAO reserves were released, and 900 trillion by December 2023, after the 100 trillion of scheduled burns."><figcaption></figcaption></figure>
