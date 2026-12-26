@@ -4,7 +4,7 @@
 **Summary:** VinuSwap is an AMM DEX with LP locking.
 {% endhint %}
 
-VinuSwap is a decentralized exchange built on the VinuChain Network.
+VinuSwap is a decentralized exchange built on VinuChain (VC).
 
 {% embed url="https://vinuchain.vinuswap.org/" %}
 

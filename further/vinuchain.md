@@ -2,11 +2,11 @@
 description: An EVM-compatible L1 that refunds gas fees to eligible stakers
 ---
 
-# VinuChain
+# VinuChain (VC)
 
-VinuChain is an EVM-compatible Layer 1 chain started by the founders of Vita Inu (VINU).
+VinuChain (VC) is an EVM-compatible Layer 1 blockchain started by the founders of Vita Inu (VINU).
 
-1. **Architecture**: VinuChain is based on a Directed Acyclic Graph (DAG) and is compatible with the Ethereum Virtual Machine (EVM), so Ethereum tools and smart contracts work on it.
+1. The network uses a **directed acyclic graph (DAG)** and supports Ethereum tools and smart contracts through the Ethereum Virtual Machine (EVM).
 2. **Consensus**: It uses Proof of Stake (PoS), with one-second finality. PoS needs no energy-intensive mining, so its carbon footprint is lower than that of Proof of Work (PoW) chains.
 3. **Determinably feeless transactions**: Every transaction pays its gas fee up front. If the sender has at least the minimum VC stake in the Payback contract, the chain refunds the fee in the same transaction, up to a quota based on the stake. Without that stake, above the quota, or when the network is congested, the normal fee applies. See [Feeless Transactions](https://vinu.gitbook.io/vinuchain/technical-docs/smart-contracts/feeless-transactions).
 4. **Proof of Liquidity (PoL)**: An anti-spam mechanism, because spam attacks are common on networks with low or no fees.

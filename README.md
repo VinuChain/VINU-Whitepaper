@@ -1,18 +1,21 @@
 ---
-description: Overview VINU
+description: Vita Inu (VINU) and its ecosystem
 ---
 
 # Introduction
 
-VINU (Vita Inu) is a multichain memecoin. It is native to the Vite chain and bridged to other chains, including VinuChain and BNB Smart Chain. See [Token Contracts](fundamentals/token-contracts.md) for every address, and [Tokenomics](fundamentals/tokenomics.md) for supply.
+Vita Inu (VINU) is a memecoin available only on BNB Smart Chain (BSC) and VinuChain (VC).
 
-{% hint style="info" %}
-**BNB Smart Chain contract (BEP20):** 0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa
-{% endhint %}
+## VINU contracts
 
-#### The VINU Ecosystem
+* **BNB Smart Chain (BSC)** [`0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa`](https://bscscan.com/token/0xfebe8c1ed424dbf688551d4e2267e7a53698f0aa)
+* **VinuChain (VC)** [`0x00c1e515ea9579856304198efb15f525a0bb50f6`](https://mainnet.vinuexplorer.org/token/0x00c1e515ea9579856304198efb15f525a0bb50f6)
 
-1. [**VinuChain**](further/vinuchain.md): An EVM-compatible Layer 1 chain that refunds gas fees to eligible stakers.
-2. [**VinuSwap**](features/vinuswap.md): A decentralized exchange (DEX) on VinuChain, based on Uniswap v3.
-3. [**VinuFinance**](https://vinuchain.vinuswap.org/lend): Zero-Liquidation Loans (ZLLs), available inside VinuSwap.
-4. [**VinuNFT**](https://www.vinunft.org/): An NFT marketplace where users can buy, sell, and mint NFTs.
+See [Tokenomics](fundamentals/tokenomics.md) for the initial allocation and supply schedule.
+
+## The VINU ecosystem
+
+1. [**VinuChain (VC)**](further/vinuchain.md) is an EVM-compatible Layer 1 blockchain that refunds gas fees to eligible stakers.
+2. [**VinuSwap**](features/vinuswap.md) is a decentralized exchange on VinuChain (VC) based on Uniswap v3.
+3. [**VinuFinance**](https://vinuchain.vinuswap.org/lend) offers Zero-Liquidation Loans (ZLLs) inside VinuSwap.
+4. [**VinuNFT**](https://www.vinunft.org/) is a marketplace where users can buy, sell, and mint NFTs.
