@@ -12,15 +12,15 @@ VinuChain (VC) is an EVM-compatible Layer 1 blockchain started by the founders o
 
 2. **Consensus**
 
-   It uses Proof of Stake (PoS), with one-second finality. PoS needs no energy-intensive mining, so its carbon footprint is lower than that of Proof of Work (PoW) chains.
+   It uses Proof of Stake (PoS) with [Lachesis consensus](https://vinu.gitbook.io/vinuchain/whitepaper/whitepaper/consensus-mechanism). PoS avoids the energy-intensive mining used in Proof of Work (PoW), which can reduce the network’s carbon footprint. The Vinu Foundation described one-second finality in its [2023 launch announcement](https://medium.com/vinuchain/unveiling-vinuchain-the-pioneering-feeless-evm-compatible-layer-1-8dc154368aac).
 
 3. **Determinably feeless transactions**
 
-   Every transaction pays its gas fee up front. If the sender has at least the minimum VC stake in the Payback contract, the chain refunds the fee in the same transaction, up to a quota based on the stake. Without that stake, above the quota, or when the network is congested, the normal fee applies. See [Feeless Transactions](https://vinu.gitbook.io/vinuchain/technical-docs/smart-contracts/feeless-transactions).
+   Senders pay gas up front. If they meet the minimum VC stake in the Payback contract, the chain refunds the fee in the same transaction, up to their [available quota](https://vinu.gitbook.io/vinuchain/technical-docs/smart-contracts/feeless-transactions). They pay any amount above that quota. When the base fee exceeds the network’s congestion threshold, refunds stop.
 
 4. **Proof of Liquidity (PoL)**
 
-   An anti-spam mechanism, because spam attacks are common on networks with low or no fees.
+   The Foundation used this term at launch for the network’s anti-spam mechanism. Each refund draws down the sender’s quota, limiting how many transactions qualify for a refund.
 
 5. **Throughput**
 
