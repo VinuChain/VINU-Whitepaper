@@ -12,7 +12,7 @@ VinuChain (VC) is an EVM-compatible Layer 1 blockchain started by the founders o
 
 2. **Consensus**
 
-   VinuChain (VC) uses Proof of Stake (PoS) with [Lachesis consensus](https://vinu.gitbook.io/vinuchain/whitepaper/whitepaper/consensus-mechanism). PoS avoids the energy-intensive mining used in Proof of Work (PoW), which can reduce the network’s carbon footprint. The Vinu Foundation described one-second finality in its [2023 launch announcement](https://medium.com/vinuchain/unveiling-vinuchain-the-pioneering-feeless-evm-compatible-layer-1-8dc154368aac).
+   It uses Proof of Stake (PoS) with [Lachesis consensus](https://vinu.gitbook.io/vinuchain/whitepaper/whitepaper/consensus-mechanism). PoS avoids the energy-intensive mining used in Proof of Work (PoW), which can reduce the network’s carbon footprint. The Vinu Foundation described one-second finality in its [2023 launch announcement](https://medium.com/vinuchain/unveiling-vinuchain-the-pioneering-feeless-evm-compatible-layer-1-8dc154368aac).
 
 3. **Determinably feeless transactions**
 
