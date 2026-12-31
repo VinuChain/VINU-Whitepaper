@@ -26,7 +26,7 @@ HTML_SRC_RE = re.compile(r"""<(?:img|source)\b[^>]*\bsrc=(?:"([^"]+)"|'([^']+)')
 
 
 def matches_label(label: str, target: str) -> bool:
-    label = label.strip().strip("`")
+    label = label.strip().strip("*_`")
     if label.lower().startswith(("https://", "http://")):
         return label == target
     if re.fullmatch(r"0x[0-9a-f]{40}", label, re.IGNORECASE):
